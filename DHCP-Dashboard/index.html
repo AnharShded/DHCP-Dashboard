@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHCP Server Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h1>DHCP Server Dashboard</h1>
+        <button id="refreshBtn">Refresh Info</button>
+    </header>
+
+    <main class="container">
+
+        <p class="notice" id="connectionStatus">
+            Waiting for server data...
+        </p>
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Server Status</h3>
+                <p class="value" id="serverStatus"></p>
+                <small>PID: <span id="serverPID">-</span></small>
+            </div>
+
+            <div class="card">
+                <h3>Server Interface</h3>
+                <p class="value" id="interfaceName">-</p>
+                <small>IP: <span id="serverIP">-</span></small>
+            </div>
+
+            <div class="card">
+                <h3>IP Pool Range</h3>
+                <p class="value" id="ipPool">-</p>
+                <small>Lease Time: <span id="leaseTime">-</span></small>
+            </div>
+
+            <div class="card">
+                <h3>Firewall Status</h3>
+                <p class="value" id="firewallStatus"> </nl></t></p>
+                <small>UDP Port 67: <span id="firewallPort">-</span></small>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h2>DHCP Clients</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>MAC Address</th>
+                            <th>Hostname</th>
+                            <th>Lease Start</th>
+                            <th>Lease Expiration</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Recent DHCP Logs</h2>
+            <div class="logs" id="logsContainer">
+                
+            </div>
+        </section>
+
+        <p id="message"></p>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
